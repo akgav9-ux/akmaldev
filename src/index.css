@@ -590,8 +590,8 @@ h2 {
   width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: contain;
-  object-position: center bottom;
+  object-fit: cover;
+  object-position: center center;
   transform: scaleX(-1);
   filter: drop-shadow(8px 0 13px #30204312);
 }
