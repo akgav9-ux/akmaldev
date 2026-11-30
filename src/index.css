@@ -545,22 +545,69 @@ h2 {
     linear-gradient(115deg, #e8e0f4, #f0ecf6 80%);
   border-radius: 32% 5% 0 0 / 3% 2% 0 0;
 }
+
+/* === ИЗМЕНЕНИЯ ДЛЯ БЛОКА "ОБО МНЕ" === */
 .about-layout {
   display: grid;
-  grid-template-columns: 39% 40% 21%;
+  grid-template-columns: 38% 40% 22%; /* Фото слева (38%), текст (40%), иконки (22%) */
   height: 100%;
   position: relative;
   z-index: 2;
 }
-.about-visual {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 40.2%;
-  height: 105%;
-  overflow: hidden;
-  z-index: 1;
+
+.about-copy {
+  grid-column: 2; /* Текст по центру */
+  padding: 3.3vw 2.1vw 2.2vw 2.1vw;
 }
+.about-copy h2 {
+  margin-top: 0.85vw;
+  font-size: 2.68vw;
+  white-space: nowrap;
+}
+.about-copy p {
+  margin-top: 1.3vw;
+  font-size: 1.255vw;
+  letter-spacing: -0.035em;
+  line-height: 1.24;
+}
+.about-copy p + p {
+  margin-top: 1.1vw;
+}
+.about-copy > .button {
+  margin-top: 2.2vw;
+  min-height: 3.5vw;
+  padding-inline: 1.8vw;
+}
+
+.about-features {
+  grid-column: 3; /* Иконки справа */
+  align-self: center;
+  padding: 0.3vw 0 0.7vw 2.4vw;
+  margin-top: 2vw;
+  border-left: 1px solid #a57ce21a;
+}
+.about-features ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1.55vw;
+}
+.about-features li {
+  display: flex;
+  align-items: center;
+  gap: 1.35vw;
+  font-size: 1.22vw;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.about-visual {
+  grid-column: 1; /* Фото в левую колонку */
+  position: relative; 
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
 .about-glow {
   position: absolute;
   inset: 0;
@@ -583,59 +630,22 @@ h2 {
   opacity: 0.9;
   mask-image: linear-gradient(90deg, black 65%, transparent 98%);
 }
+
+/* Главное изменение: contain и прижатие влево-вниз */
 .about-portrait {
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 0;
   width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: cover;
-  object-position: center center;
-  transform: scaleX(-1);
+  object-fit: contain; 
+  object-position: left bottom; 
+  transform: none;
   filter: drop-shadow(8px 0 13px #30204312);
 }
-.about-copy {
-  padding: 3.3vw 2.1vw 2.2vw 0.6vw;
-}
-.about-copy h2 {
-  margin-top: 0.85vw;
-  font-size: 2.68vw;
-  white-space: nowrap;
-}
-.about-copy p {
-  margin-top: 1.3vw;
-  font-size: 1.255vw;
-  letter-spacing: -0.035em;
-  line-height: 1.24;
-}
-.about-copy p + p {
-  margin-top: 1.1vw;
-}
-.about-copy > .button {
-  margin-top: 2.2vw;
-  min-height: 3.5vw;
-  padding-inline: 1.8vw;
-}
-.about-features {
-  align-self: center;
-  padding: 0.3vw 0 0.7vw 2.4vw;
-  margin-top: 2vw;
-  border-left: 1px solid #a57ce21a;
-}
-.about-features ul {
-  display: flex;
-  flex-direction: column;
-  gap: 1.55vw;
-}
-.about-features li {
-  display: flex;
-  align-items: center;
-  gap: 1.35vw;
-  font-size: 1.22vw;
-  line-height: 1.2;
-  letter-spacing: -0.035em;
-}
+/* === КОНЕЦ ИЗМЕНЕНИЙ === */
+
 .value-icon {
   display: flex;
   align-items: center;
