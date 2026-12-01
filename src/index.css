@@ -2009,22 +2009,15 @@ h2 {
     height: 20px;
   }
   .about-section {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    border-radius: 40% 8% 0 0 / 1.2% 1% 0 0;
-  }
-  .about-visual {
     position: relative;
-    order: 0;
-    width: 100%;
-    height: 330px;
-    flex: 0 0 330px;
+    min-height: 270px;
+    border-radius: 40% 8% 0 0 / 1.2% 1% 0 0;
+    overflow: hidden;
   }
   .about-layout {
-    order: 1;
-    display: flex;
-    flex-direction: column;
+    display: block;
+    position: relative;
+    z-index: 2;
     width: calc(100% - 40px);
     height: auto;
   }
@@ -2032,91 +2025,71 @@ h2 {
     display: none;
   }
   .about-copy {
-    padding: 26px 0 28px;
+    position: relative;
+    z-index: 3;
+    width: 70%;
+    padding: 25px 0 27px;
   }
-  /* Метка «Обо мне» располагается поверх нижней части фотографии */
   .about-copy .eyebrow {
-    position: absolute;
-    top: -43px;
-    left: 0;
-    z-index: 4;
+    position: static;
   }
   .about-copy h2 {
-    font-size: 28px;
-    margin-top: 12px;
-    line-height: 1.07;
+    font-size: 21px;
+    margin-top: 11px;
+    line-height: 1.08;
     letter-spacing: -0.055em;
   }
-  .about-copy p {
-    font-size: 13px;
-    line-height: 1.5;
-    margin-top: 19px;
+  .about-copy h2 br {
+    display: none;
   }
-  .about-copy p + p {
+  .about-copy p {
+    font-size: 11px;
+    line-height: 1.38;
     margin-top: 12px;
   }
+  .about-copy p + p {
+    display: none;
+  }
   .about-copy .button {
-    min-height: 39px;
-    font-size: 11px;
-    padding-inline: 22px;
-    margin-top: 23px;
-    gap: 9px;
+    min-height: 34px;
+    font-size: 10px;
+    padding-inline: 15px;
+    margin-top: 14px;
+    gap: 7px;
   }
   .about-copy .button svg {
-    width: 15px;
-    height: 15px;
+    width: 13px;
+    height: 13px;
   }
   .about-features {
-    align-self: flex-end;
-    width: 51%;
-    min-height: 284px;
-    padding: 7px 0 27px 7px;
-    margin: 0;
-  }
-  .about-features ul {
-    display: flex;
-    gap: 17px;
-  }
-  .about-features li {
-    font-size: 11px;
-    gap: 9px;
-  }
-  .value-icon {
-    width: 30px;
-    height: 30px;
-  }
-  .value-icon svg {
-    width: 24px;
-    height: 24px;
-  }
-  .technology-marks {
-    gap: 12px;
-    margin-top: 22px;
-    padding: 0;
-    justify-content: space-between;
-  }
-  .technology-marks svg {
-    width: 22px;
-    height: 24px;
+    display: none;
   }
   .about-visual {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 55%;
+    height: 100%;
     margin: 0;
   }
   .about-portrait {
-    width: 100%;
+    width: 145%;
     height: 100%;
-    left: 0;
+    left: auto;
+    right: -24%;
     top: 0;
     bottom: 0;
     object-fit: contain;
-    object-position: center bottom;
+    object-position: right bottom;
     transform: none;
   }
   .about-ribbon {
-    width: 150%;
-    height: 140%;
-    top: -18%;
-    left: -25%;
+    width: 170%;
+    height: 145%;
+    top: -15%;
+    left: -38%;
     opacity: 0.85;
   }
   .about-glow {
