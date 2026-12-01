@@ -549,7 +549,7 @@ h2 {
 /* === ИЗМЕНЕНИЯ ДЛЯ БЛОКА "ОБО МНЕ" === */
 .about-layout {
   display: grid;
-  grid-template-columns: 38% 40% 22%; /* Фото слева (38%), текст (40%), иконки (22%) */
+  grid-template-columns: 38% 40% 22%;
   height: 100%;
   position: relative;
   z-index: 2;
@@ -601,9 +601,12 @@ h2 {
 }
 
 .about-visual {
-  grid-column: 1; /* Фото в левую колонку */
-  position: relative; 
-  width: 100%;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
   height: 100%;
   overflow: hidden;
 }
@@ -2006,12 +2009,24 @@ h2 {
     height: 20px;
   }
   .about-section {
+    display: flex;
+    flex-direction: column;
     min-height: 0;
     border-radius: 40% 8% 0 0 / 1.2% 1% 0 0;
   }
+  .about-visual {
+    position: relative;
+    order: 0;
+    width: 100%;
+    height: 330px;
+    flex: 0 0 330px;
+  }
   .about-layout {
+    order: 1;
     display: flex;
     flex-direction: column;
+    width: calc(100% - 40px);
+    height: auto;
   }
   .about-spacer {
     display: none;
@@ -2085,8 +2100,6 @@ h2 {
     height: 24px;
   }
   .about-visual {
-    height: 330px;
-    width: 100%;
     margin: 0;
   }
   .about-portrait {
